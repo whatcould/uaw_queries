@@ -20,7 +20,9 @@ $title-family: 'helvetica, sans-serif';
 @use "bulma_sass/grid/columns";
 @use "bulma_sass/elements/block";
 @use "bulma_sass/elements/button";
-@use "bulma_sass/components/dropdown";
+@use "bulma_sass/elements/table";
+@use "bulma_sass/components/pagination";
+
 @use "bulma_sass/components/message" with (
   $message-border-l-delta: -10%
 );
@@ -30,7 +32,4 @@ $title-family: 'helvetica, sans-serif';
 );
 
 
-@use "modules/sightings";
-@use "modules/sighting_form";
-@use "modules/header";
-@use "modules/footer";
+@use "modules/streams";

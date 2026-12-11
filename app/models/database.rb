@@ -5,6 +5,9 @@ class Database < ApplicationRecord
 
   scope :with_password, -> { where.not(password: nil) }
 
+  def name_display
+    name ? name.gsub(' Database', '') : database_name
+  end
 
   def self.decorate_all
     self.with_password.each do |db|

@@ -1,0 +1,25 @@
+%section.section
+  .container
+
+    = turbo_frame_tag "streams", data: { controller: "pagination" } do
+      %table.table.streams.is-fullwidth.is-striped.is-hoverable
+        %thead
+          %tr
+            %th Stream
+            %th Database
+            %th Average runtime
+        %tbody
+          - @streams.each do |stream|
+            %tr
+              %td.is_primary
+                %span.tag{class: stream.kind}= stream.kind[0].upcase
+                = stream.name
+              %td= stream.database&.name_display
+              %td.runtime
+                - if stream.average_runtime
+                  %span{title: stream.average_runtime.round(2)}= minutes_seconds(stream.average_runtime)
+                - else
+                  %span.has-text-grey —
+
+      %div{ data: { action: "click->pagination#navigate" } }
+        != @pagy.series_nav(:bulma, classes: 'pagination') if @pagy.pages > 1

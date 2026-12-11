@@ -4,6 +4,8 @@ class Stream < ApplicationRecord
 
   enum :kind, %w(view table), prefix: true
 
+  scope :active, -> { joins(:database).where.not(database: {password: nil}) }
+
   def benchmark_self(pg_api)
     begin
       runtime = pg_api.benchmark_query("SELECT * FROM #{name}")

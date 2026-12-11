@@ -8,10 +8,12 @@ gem "bootsnap", require: false
 gem 'dartsass-rails'
 gem 'dotenv-rails'
 gem 'faraday'
+gem 'haml-rails'
 gem "image_processing", "~> 1.2"
 gem "importmap-rails"
 gem "jbuilder"
 gem "kamal", require: false
+gem "pagy"
 gem "propshaft"
 gem 'pg_query'
 gem 'pg'
