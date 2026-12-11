@@ -19,13 +19,16 @@ class PostgresApi
     run_query("SELECT pg_get_viewdef('public.#{view_name}'::regclass, true);")[0]['pg_get_viewdef']
   end
 
-  def run_query(query, params = [])
-    connection.exec_params(query, params)
+  def run_query(query, params = [], long_timeout = false)
+    connection.transaction do |c|
+      c.exec("SET LOCAL statement_timeout = '8min'") if long_timeout
+      c.exec_params(query, params)
+    end
   end
 
   def benchmark_query(query, params = [])
     Benchmark.measure {
-      run_query(query, params)
+      run_query(query, params, true)
     }.real
   end
 

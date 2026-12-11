@@ -5,8 +5,12 @@ class Stream < ApplicationRecord
   enum :kind, %w(view table), prefix: true
 
   def benchmark_self(pg_api)
-    runtime = pg_api.benchmark_query("SELECT * FROM #{name}")
-    query_runs.create(runtime: runtime)
+    begin
+      runtime = pg_api.benchmark_query("SELECT * FROM #{name}")
+      query_runs.create(runtime: runtime)
+    rescue => e
+      query_runs.create(exception: e.inspect + "\n" + e.backtrace.join('\n'))
+    end
     update_column(:average_runtime, query_runs.average(:runtime))
   end
 end

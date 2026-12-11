@@ -19,7 +19,6 @@ class Database < ApplicationRecord
     end
   end
 
-
   def decorate_streams_with_kind
     table_names = pg_api.table_names
     view_names = pg_api.view_names
@@ -38,6 +37,7 @@ class Database < ApplicationRecord
 
   def run_benchmarks_for_views
     streams.each do |stream|
+      Rails.logger.info "Benchmarking stream #{stream.id} for db #{stream.database.name} / #{stream.database_id}"
       stream.benchmark_self(pg_api)
     end
     pg_api.close_connection
