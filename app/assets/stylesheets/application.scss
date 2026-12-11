@@ -1,0 +1,36 @@
+
+$title-family: 'helvetica, sans-serif';
+
+@use  "modules/theme";
+// Override global Sass variables from the /utilities folder
+
+@use "bulma_sass/utilities" with (
+  $family-primary: 'helvetica, sans-serif',
+  $family-secondary: $title-family,
+  /* $grey-dark: $brown, */
+  // $grey-light: $beige-light,
+  $primary: theme.$primary-color,
+  $link: theme.$link-color,
+);
+
+@use "bulma_sass/base";
+@use "bulma_sass/layout/container";
+@use "bulma_sass/utilities/mixins";
+@use "bulma_sass/themes";
+@use "bulma_sass/grid/columns";
+@use "bulma_sass/elements/block";
+@use "bulma_sass/elements/button";
+@use "bulma_sass/components/dropdown";
+@use "bulma_sass/components/message" with (
+  $message-border-l-delta: -10%
+);
+
+@use "bulma_sass/form" with (
+  $label-spacing: .2em
+);
+
+
+@use "modules/sightings";
+@use "modules/sighting_form";
+@use "modules/header";
+@use "modules/footer";

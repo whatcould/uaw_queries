@@ -3,7 +3,9 @@ gem "rails", "~> 8.1.3"
 
 
 gem 'benchmark'
+gem 'bulma-rails'
 gem "bootsnap", require: false
+gem 'dartsass-rails'
 gem 'dotenv-rails'
 gem 'faraday'
 gem "image_processing", "~> 1.2"
@@ -14,6 +16,7 @@ gem "propshaft"
 gem 'pg_query'
 gem 'pg'
 gem "puma", ">= 5.0"
+# gem 'simple_form'
 gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"

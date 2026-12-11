@@ -1,0 +1,9 @@
+@use "sass:color";
+
+$primary-color: #226622;
+$link-color: #151;
+$header-font-family: "helvetica, sans-serif";
+$body-font-family: 'helvetica, sans-serif';
+
+$headerText: color.adjust($link-color, $lightness: -5%);
+$textLight: #888;
