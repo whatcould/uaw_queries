@@ -19,8 +19,11 @@ $title-family: 'helvetica, sans-serif';
 @use "bulma_sass/themes";
 @use "bulma_sass/grid/columns";
 @use "bulma_sass/elements/block";
+@use "bulma_sass/elements/title";
 @use "bulma_sass/elements/button";
-@use "bulma_sass/elements/table";
+@use "bulma_sass/elements/table" with (
+  $table-cell-padding: 0.3em 0.5em
+);
 @use "bulma_sass/components/pagination";
 
 @use "bulma_sass/components/message" with (
@@ -32,4 +35,5 @@ $title-family: 'helvetica, sans-serif';
 );
 
 
+@use "modules/main";
 @use "modules/streams";

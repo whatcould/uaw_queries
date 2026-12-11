@@ -1,20 +1,34 @@
 %section.section
   .container
-
     = turbo_frame_tag "streams", data: { controller: "pagination" } do
+      .columns
+        .column
+          %h1.title
+            - if @database
+              %span.has-text-grey-light.is-size-5= "Streams for #{@database.name_display}"
+            - else
+              All Streams
+        - if @database
+          .column.is-narrow
+            Total time
+            = minutes_seconds@database.streams.sum(:average_runtime)
+
+
       %table.table.streams.is-fullwidth.is-striped.is-hoverable
         %thead
           %tr
-            %th Stream
             %th Database
+            %th Stream
             %th Average runtime
         %tbody
           - @streams.each do |stream|
             %tr
+              %td
+                - if stream.database
+                  = link_to stream.database.name_display, database_streams_path(stream.database), data: { turbo_frame: "streams" }
               %td.is_primary
                 %span.tag{class: stream.kind}= stream.kind[0].upcase
                 = stream.name
-              %td= stream.database&.name_display
               %td.runtime
                 - if stream.average_runtime
                   %span{title: stream.average_runtime.round(2)}= minutes_seconds(stream.average_runtime)
