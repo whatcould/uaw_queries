@@ -15,4 +15,14 @@ class Stream < ApplicationRecord
     end
     update_column(:average_runtime, query_runs.average(:runtime))
   end
+
+  def decorate_with_view_counts
+    return if kind_table?
+    vq = ViewQuery.new(database, view_sql)
+    self.views_referenced = vq.views_referenced.length
+    self.nested_view_depth = vq.nested_view_depth
+    self.total_nested_views_referenced = vq.total_nested_views_referenced
+    save!
+  end
+
 end

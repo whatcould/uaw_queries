@@ -22,6 +22,12 @@ class Database < ApplicationRecord
     end
   end
 
+  def decorate_with_table_and_view_names
+    self.table_names = pg_api.table_names.sort
+    self.view_names = pg_api.view_names.sort
+    self.save!
+  end
+
   def decorate_streams_with_kind
     table_names = pg_api.table_names
     view_names = pg_api.view_names
@@ -34,6 +40,13 @@ class Database < ApplicationRecord
     streams.kind_view.each do |stream|
       source = pg_api.view_source(stream.name)
       stream.update(view_sql: source)
+    end
+    pg_api.close_connection
+  end
+
+  def decorate_views_with_view_counts
+    streams.kind_view.each do |stream|
+      stream.decorate_with_view_counts
     end
     pg_api.close_connection
   end
