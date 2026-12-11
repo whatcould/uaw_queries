@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_020303) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_023345) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,6 +26,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_020303) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "query_runs", force: :cascade do |t|
+    t.bigint "stream_id", null: false
+    t.float "runtime"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["stream_id"], name: "index_query_runs_on_stream_id"
+  end
+
   create_table "streams", force: :cascade do |t|
     t.string "name"
     t.string "namespace"
@@ -35,8 +43,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_020303) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "kind", default: 0, null: false
+    t.float "average_runtime"
     t.index ["database_id"], name: "index_streams_on_database_id"
   end
 
+  add_foreign_key "query_runs", "streams"
   add_foreign_key "streams", "databases"
 end

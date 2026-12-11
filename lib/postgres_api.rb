@@ -1,3 +1,5 @@
+require 'benchmark'
+
 class PostgresApi
   def initialize(database)
     @database = database
@@ -21,6 +23,12 @@ class PostgresApi
     connection.exec_params(query, params)
   end
 
+  def benchmark_query(query, params = [])
+    Benchmark.measure {
+      run_query(query, params)
+    }.real
+  end
+
   def connection
     @connection ||= PG.connect(
       host: @database.host,
@@ -29,5 +37,10 @@ class PostgresApi
       user: @database.user,
       password: @database.password
     )
+  end
+
+  def close_connection
+    connection.close
+    @connection = nil
   end
 end

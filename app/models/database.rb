@@ -3,11 +3,29 @@ class Database < ApplicationRecord
 
   encrypts :password
 
+  scope :with_password, -> { where.not(password: nil) }
+
+
+  def self.decorate_all
+    self.with_password.each do |db|
+      db.decorate_streams_with_kind
+      db.decorate_views_with_source
+    end
+  end
+
+  def self.all_benchmarks
+    self.with_password.each do |db|
+      db.run_benchmarks_for_views
+    end
+  end
+
+
   def decorate_streams_with_kind
     table_names = pg_api.table_names
     view_names = pg_api.view_names
     streams.where(name: table_names).update_all(kind: 'table')
     streams.where(name: view_names).update_all(kind: 'view')
+    pg_api.close_connection
   end
 
   def decorate_views_with_source
@@ -15,6 +33,14 @@ class Database < ApplicationRecord
       source = pg_api.view_source(stream.name)
       stream.update(view_sql: source)
     end
+    pg_api.close_connection
+  end
+
+  def run_benchmarks_for_views
+    streams.each do |stream|
+      stream.benchmark_self(pg_api)
+    end
+    pg_api.close_connection
   end
 
   def pg_api
