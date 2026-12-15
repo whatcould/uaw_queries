@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_165727) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_033210) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,6 +26,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_165727) do
     t.datetime "updated_at", null: false
     t.jsonb "table_names", default: [], null: false
     t.jsonb "view_names", default: [], null: false
+  end
+
+  create_table "db_functions", force: :cascade do |t|
+    t.string "name"
+    t.bigint "database_id", null: false
+    t.text "source"
+    t.jsonb "view_references", default: []
+    t.jsonb "table_references", default: []
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["database_id"], name: "index_db_functions_on_database_id"
+  end
+
+  create_table "db_views", force: :cascade do |t|
+    t.string "name"
+    t.bigint "database_id", null: false
+    t.text "source"
+    t.jsonb "view_references", default: []
+    t.jsonb "table_references", default: []
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["database_id"], name: "index_db_views_on_database_id"
   end
 
   create_table "query_runs", force: :cascade do |t|
@@ -47,12 +69,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_165727) do
     t.datetime "updated_at", null: false
     t.integer "kind", default: 0, null: false
     t.float "average_runtime"
-    t.integer "views_referenced"
+    t.integer "views_referenced_count"
     t.integer "nested_view_depth"
     t.integer "total_nested_views_referenced"
     t.index ["database_id"], name: "index_streams_on_database_id"
   end
 
+  add_foreign_key "db_functions", "databases"
+  add_foreign_key "db_views", "databases"
   add_foreign_key "query_runs", "streams"
   add_foreign_key "streams", "databases"
 end

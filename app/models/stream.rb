@@ -19,7 +19,7 @@ class Stream < ApplicationRecord
   def decorate_with_view_counts
     return if kind_table?
     vq = ViewQuery.new(database, view_sql)
-    self.views_referenced = vq.views_referenced.length
+    self.views_referenced_count = vq.views_referenced.length
     self.nested_view_depth = vq.nested_view_depth
     self.total_nested_views_referenced = vq.total_nested_views_referenced
     save!

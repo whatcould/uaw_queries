@@ -15,6 +15,32 @@ class PostgresApi
     .collect{|r| r['viewname']}
   end
 
+  def db_functions
+    run_query('SELECT p.proname AS name,
+          pg_get_functiondef(p.oid) AS code
+          FROM pg_proc p
+          JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname  = \'public\';')
+    .collect{|r| {name: r['name'], source: r['code']}}
+  end
+
+  def get_function_tables_and_views(function_name)
+    query = <<~EOT
+        SELECT DISTINCT
+            (regexp_matches(
+                p.prosrc,
+                '(?:FROM|JOIN|INTO|UPDATE)\s+([a-zA-Z0-9_."]+)',
+                'gi'
+            ))[1] AS referenced_table
+        FROM pg_proc p
+        JOIN pg_namespace n ON p.pronamespace = n.oid
+        WHERE n.nspname = 'public'
+          AND p.proname = '#{function_name}';
+    EOT
+  run_query(query).collect{|r| r['referenced_table'].gsub('public.', '')}
+  end
+
+
   def view_source(view_name)
     run_query("SELECT pg_get_viewdef('public.#{view_name}'::regclass, true);")[0]['pg_get_viewdef']
   end
