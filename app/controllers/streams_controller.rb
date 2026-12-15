@@ -7,4 +7,8 @@ class StreamsController < ApplicationController
     @database = Database.find(params[:database_id]) if params[:database_id].present?
     @pagy, @streams = pagy(:offset, scope)
   end
+
+  def show
+    @stream = Stream.active.includes(:database).find(params[:id])
+  end
 end

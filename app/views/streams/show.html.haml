@@ -1,0 +1,36 @@
+%section.section
+  .container
+    %p.mb-4
+      = link_to "← #{@stream.database.name_display}", database_streams_path(database_id: @stream.database_id)
+
+    %h1.title
+      = @stream.name
+      %span.tag.ml-2{class: @stream.kind}= @stream.kind[0].upcase
+
+    .box
+      %table.table
+        %tbody
+          %tr
+            %th Field count
+            %td= @stream.field_count
+          %tr
+            %th Average runtime
+            %td
+              - if @stream.average_runtime
+                %span{title: @stream.average_runtime.round(2)}= minutes_seconds(@stream.average_runtime)
+              - else
+                %span.has-text-grey —
+          %tr
+            %th Views referenced
+            %td= @stream.views_referenced
+          %tr
+            %th Nested view depth
+            %td= @stream.nested_view_depth
+          %tr
+            %th Total nested views referenced
+            %td= @stream.total_nested_views_referenced
+    - if @stream.kind_view?
+      .box.is-relative{data: {controller: "clipboard"}}
+        %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
+        %pre
+          %code{data: {clipboard_target: "source"}}= @stream.view_sql

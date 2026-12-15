@@ -15,10 +15,12 @@ $title-family: 'helvetica, sans-serif';
 
 @use "bulma_sass/base";
 @use "bulma_sass/layout/container";
+@use "bulma_sass/helpers/position";
 @use "bulma_sass/utilities/mixins";
 @use "bulma_sass/themes";
 @use "bulma_sass/grid/columns";
 @use "bulma_sass/elements/block";
+@use "bulma_sass/elements/box";
 @use "bulma_sass/elements/title";
 @use "bulma_sass/elements/button";
 @use "bulma_sass/elements/table" with (

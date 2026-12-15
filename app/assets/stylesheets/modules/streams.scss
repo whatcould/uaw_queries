@@ -1,27 +1,34 @@
 table.streams {
   font-size: .9rem;
-  .tag {
-    font-size: .6rem;
-    font-weight: bold;
-    color: white;
-    display: inline-block;
-    padding: 1px 3px;
-    margin-right: .25rem;
-    border-radius: 3px;
-    opacity: .6;
-    &.view {
-      background-color: #169;
-    }
-    &.table {
-      background-color: #691;
-    }
-  }
+
   .runtime {
     font-variant-numeric: tabular-nums;
   }
 }
 
+.tag {
+  font-size: .6rem;
+  font-weight: bold;
+  color: white;
+  display: inline-block;
+  padding: 1px 3px;
+  margin-right: .25rem;
+  border-radius: 3px;
+  opacity: .6;
+  &.view {
+    background-color: #169;
+  }
+  &.table {
+    background-color: #691;
+  }
+  }
+
 .pagy-bulma.pagination {
   margin-top: 2rem;
   font-size: .7rem!important;
+}
+.copy_button {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
 }

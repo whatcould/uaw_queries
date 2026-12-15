@@ -40,7 +40,7 @@ class ViewQuery
 
   def total_nested_views_referenced
     return 0 if views_referenced.length == 0
-    subview_queries.collect(&:total_nested_views_referenced).sum + 1
+    subview_queries.collect(&:total_nested_views_referenced).sum + views_referenced.length
   end
 
 end

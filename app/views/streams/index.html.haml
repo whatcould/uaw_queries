@@ -28,7 +28,7 @@
                   = link_to stream.database.name_display, database_streams_path(stream.database), data: { turbo_frame: "streams" }
               %td.is_primary
                 %span.tag{class: stream.kind}= stream.kind[0].upcase
-                = stream.name
+                = link_to stream.name, stream_path(stream), data: { turbo_frame: "_top" }
               %td.runtime
                 - if stream.average_runtime
                   %span{title: stream.average_runtime.round(2)}= minutes_seconds(stream.average_runtime)
