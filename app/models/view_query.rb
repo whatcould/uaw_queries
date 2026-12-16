@@ -13,11 +13,11 @@ class ViewQuery
   end
 
   def tables_referenced
-    parsed_query.tables & database.table_names
+    parsed_query.tables & database.table_names['public']
   end
 
   def views_referenced
-    parsed_query.tables & database.view_names
+    parsed_query.tables & database.view_names['public']
   end
 
   def pg_api

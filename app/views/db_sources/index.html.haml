@@ -1,0 +1,32 @@
+%section.section
+  .container
+    %h1.title
+      - if @database
+        %span.has-text-grey-light.is-size-5= "Views & Functions for #{@database.display_name}"
+      - else
+        Views & Functions
+
+    %div{ data: { controller: "search" } }
+      .field
+        %label.label Search references
+        .control
+          %input.input{ type: "search", placeholder: "Search view and table references", data: { search_target: "input", action: "input->search#search" } }
+
+      = turbo_frame_tag "db_sources", data: { controller: "pagination", search_target: "frame" } do
+        %table.table.db-sources.is-fullwidth.is-striped.is-hoverable
+          %thead
+            %tr
+              %th Name
+              %th Database
+              %th Type
+          %tbody
+            - @db_sources.each do |db_source|
+              %tr.is-clickable{ data: { controller: "row-link", row_link_url_value: db_source_path(db_source), action: "click->row-link#visit" } }
+                %td.is_primary
+                  = link_to db_source.name, db_source_path(db_source), data: { turbo_frame: "_top" }
+                %td
+                  = link_to db_source.database.display_name, database_db_sources_path(db_source.database), data: { turbo_frame: "_top" }
+                %td= db_source.base_type
+
+        %div{ data: { action: "click->pagination#navigate" } }
+          != @pagy.series_nav(:bulma, classes: 'pagination') if @pagy.pages > 1

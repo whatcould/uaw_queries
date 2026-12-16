@@ -1,5 +1,4 @@
-class DbView < ApplicationRecord
-  belongs_to :database
+class DbView < DbSource
 
   def decorate_with_references
     vq = ViewQuery.new(database, source)

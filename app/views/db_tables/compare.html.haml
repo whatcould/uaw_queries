@@ -1,0 +1,30 @@
+%section.section
+  .container
+    %p.mb-4
+      = link_to "← Tables", db_tables_path
+
+    %h1.title= @table_name
+
+    .box
+      %table.table
+        %tbody
+          %tr
+            %th Schema
+            %td= @tables[0].db_schema
+          %tr
+            %th Databases
+            %td= @database_name_description
+
+    .box
+      %table.table.is-striped.is-hoverable
+        %thead
+          %tr
+            %th Column
+            %th Type
+            %th Databases
+        %tbody
+          - @columns.each do |key, column|
+            %tr
+              %td= key
+              %td= column[:type]
+              %td= column[:description]

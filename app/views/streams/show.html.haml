@@ -1,7 +1,7 @@
 %section.section
   .container
     %p.mb-4
-      = link_to "← #{@stream.database.name_display}", database_streams_path(database_id: @stream.database_id)
+      = link_to "← #{@stream.database.display_name}", database_streams_path(database_id: @stream.database_id)
 
     %h1.title
       = @stream.name

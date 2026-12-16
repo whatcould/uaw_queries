@@ -2,20 +2,26 @@ class Database < ApplicationRecord
   has_many :streams
   has_many :db_views
   has_many :db_functions
+  has_many :db_tables
 
   encrypts :password
 
   scope :with_password, -> { where.not(password: nil) }
   scope :active, -> { where.not(password: nil) }
 
-  def name_display
+  def display_name
     name ? name.gsub(' Database', '') : database_name
   end
 
+
   def self.decorate_all
-    self.with_password.each do |db|
-      db.decorate_streams_with_kind
+    self.active.each do |db|
+      # db.decorate_with_schema_names
+      # db.decorate_with_table_and_view_names
+      # db.create_and_decorate_tables
+      # db.decorate_streams_with_kind
       db.decorate_views_with_source
+      db.create_and_decorate_functions
     end
   end
 
@@ -25,15 +31,22 @@ class Database < ApplicationRecord
     end
   end
 
+  def decorate_with_schema_names
+    self.schema_names = pg_api.schema_names
+    save!
+  end
+
   def decorate_with_table_and_view_names
-    self.table_names = pg_api.table_names.sort
-    self.view_names = pg_api.view_names.sort
-    self.save!
+    self.table_names = schema_names.collect{|schema|
+      [schema, pg_api.table_names(schema).sort]}.to_h
+    self.view_names = schema_names.collect{|schema|
+      [schema, pg_api.view_names(schema).sort]}.to_h
+    save!
   end
 
   def decorate_streams_with_kind
-    table_names = pg_api.table_names
-    view_names = pg_api.view_names
+    table_names = pg_api.table_names('public')
+    view_names = pg_api.view_names('public')
     streams.where(name: table_names).update_all(kind: 'table')
     streams.where(name: view_names).update_all(kind: 'view')
     pg_api.close_connection
@@ -47,25 +60,40 @@ class Database < ApplicationRecord
     pg_api.close_connection
   end
 
+  def create_and_decorate_tables
+    schema_names.each do |schema|
+      table_names[schema].each do |table_name|
+        table = db_tables.find_or_initialize_by(name: table_name, db_schema: schema)
+        table.columns = pg_api.table_columns(table.name, schema).sort_by { |col| col[:name] }
+        table.save!
+      end
+    end
+    pg_api.close_connection
+  end
+
   def decorate_views_with_source
-    view_names.each do |view_name|
-      view = db_views.find_or_initialize_by(name: view_name)
-      view.source = pg_api.view_source(view.name)
-      view.decorate_with_references
-      view.save!
+    schema_names.each do |schema|
+      view_names[schema].each do |view_name|
+        view = db_views.find_or_initialize_by(name: view_name, db_schema: schema)
+        view.source = pg_api.view_source(view.name, schema)
+        view.decorate_with_references
+        view.save!
+      end
     end
     pg_api.close_connection
   end
 
   def create_and_decorate_functions
-    function_list = pg_api.db_functions
-    function_list.each do |hsh|
-      db_func = db_functions.find_or_initialize_by(name: hsh[:name])
-      db_func.source = hsh[:source]
-      db_func.decorate_with_references
-      db_func.save!
+    schema_names.each do |schema|
+      function_list = pg_api.db_functions(schema)
+      function_list.each do |hsh|
+        puts "Creating db function #{hsh[:name]}"
+        db_func = db_functions.find_or_initialize_by(name: hsh[:name], db_schema: schema)
+        db_func.source = hsh[:source]
+        db_func.decorate_with_references
+        db_func.save!
+      end
     end
-
   end
 
   def decorate_views_with_view_counts

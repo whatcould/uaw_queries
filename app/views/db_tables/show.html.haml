@@ -1,0 +1,31 @@
+%section.section
+  .container
+    %p.mb-4
+      - if @db_table.database
+        = link_to "← #{@db_table.database.display_name}", database_db_tables_path(@db_table.database)
+      - else
+        = link_to "← Tables", db_tables_path
+
+    %h1.title= @db_table.name
+
+    .box
+      %table.table
+        %tbody
+          %tr
+            %th Schema
+            %td= @db_table.db_schema
+
+    .box
+      %table.table.is-fullwidth.is-striped.is-hoverable
+        %thead
+          %tr
+            %th Name
+            %th Type
+        %tbody
+          - @db_table.columns.each do |column|
+            %tr
+              %td= column['name']
+              %td= column['type']
+
+    - if DbTable.where(name: @db_table.name).size > 0
+      = link_to "Compare tables", table_compare_path(table_name: @db_table.name), class: 'button'

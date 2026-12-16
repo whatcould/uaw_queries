@@ -1,0 +1,31 @@
+%section.section
+  .container
+    %p.mb-4
+      - if @db_source.database
+        = link_to "← #{@db_source.database.display_name}", database_db_sources_path(@db_source.database)
+      - else
+        = link_to "← DB Sources", db_sources_path
+
+    %h1.title
+      = @db_source.name
+      %span.tag{class: @db_source.base_type.downcase}= @db_source.base_type
+
+    .box
+      %table.table
+        %tbody
+          %tr
+            %th Tables
+            %th Views
+          %tr
+            %td
+              - @db_source.table_references.sort.each do |t|
+                %div= t
+              - @db_source.view_references.sort.each do |t|
+                %div= t
+
+
+    .box.is-relative{data: {controller: "clipboard"}}
+      %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
+      %pre
+        %code{data: {clipboard_target: "source"}}= @db_source.source
+

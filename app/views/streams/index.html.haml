@@ -5,9 +5,9 @@
         .column
           %h1.title
             - if @database
-              %span.has-text-grey-light.is-size-5= "Streams for #{@database.name_display}"
+              %span.has-text-grey-light.is-size-5= "Streams for #{@database.display_name}"
             - else
-              All Streams
+              All Airbyte Streams
         - if @database
           .column.is-narrow
             Total time
@@ -25,7 +25,7 @@
             %tr
               %td
                 - if stream.database
-                  = link_to stream.database.name_display, database_streams_path(stream.database), data: { turbo_frame: "streams" }
+                  = link_to stream.database.display_name, database_streams_path(stream.database), data: { turbo_frame: "streams" }
               %td.is_primary
                 %span.tag{class: stream.kind}= stream.kind[0].upcase
                 = link_to stream.name, stream_path(stream), data: { turbo_frame: "_top" }

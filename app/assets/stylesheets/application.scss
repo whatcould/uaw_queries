@@ -9,8 +9,7 @@ $title-family: 'helvetica, sans-serif';
   $family-secondary: $title-family,
   /* $grey-dark: $brown, */
   // $grey-light: $beige-light,
-  $primary: theme.$primary-color,
-  $link: theme.$link-color,
+  $primary: theme.$primary-color
 );
 
 @use "bulma_sass/base";
@@ -23,6 +22,7 @@ $title-family: 'helvetica, sans-serif';
 @use "bulma_sass/elements/box";
 @use "bulma_sass/elements/title";
 @use "bulma_sass/elements/button";
+@use "bulma_sass/components/navbar";
 @use "bulma_sass/elements/table" with (
   $table-cell-padding: 0.3em 0.5em
 );

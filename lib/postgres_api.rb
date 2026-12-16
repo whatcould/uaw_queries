@@ -5,26 +5,59 @@ class PostgresApi
     @database = database
   end
 
-  def table_names
-    run_query("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public';")
+  def schema_names
+    names = run_query('SELECT schema_name FROM information_schema.schemata;').collect{|r| r['schema_name']}
+    names.select{|n| ! n.include?('pg_')} - %w(information_schema)
+  end
+
+  def table_names(schema = 'public')
+    run_query("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = '#{schema}';")
       .collect{|r| r['tablename']}
   end
 
-  def view_names
-    run_query("SELECT viewname FROM pg_catalog.pg_views WHERE schemaname = 'public';")
+  def view_names(schema = 'public')
+    run_query("SELECT viewname FROM pg_catalog.pg_views WHERE schemaname = '#{schema}';")
     .collect{|r| r['viewname']}
   end
 
-  def db_functions
-    run_query('SELECT p.proname AS name,
+  def db_functions(schema = 'public')
+    run_query(<<~EOT
+    SELECT p.proname AS name,
           pg_get_functiondef(p.oid) AS code
           FROM pg_proc p
           JOIN pg_namespace n ON n.oid = p.pronamespace
-          WHERE n.nspname  = \'public\';')
+          WHERE n.nspname  = '#{schema}';
+    EOT
+  )
     .collect{|r| {name: r['name'], source: r['code']}}
   end
 
-  def get_function_tables_and_views(function_name)
+  def table_columns(table_name, schema = 'public')
+    query = <<~EOT
+    SELECT
+        column_name,
+        data_type,
+        character_maximum_length,
+        is_nullable
+    FROM
+        information_schema.columns
+    WHERE
+        table_schema = '#{schema}'
+        AND table_name = '#{table_name}'
+    ORDER BY
+        ordinal_position;
+    EOT
+    run_query(query)
+      .collect{|r|
+        {
+          name: r['column_name'],
+          type: r['data_type'],
+          length: r['character_maximum_length']
+        }
+      }
+  end
+
+  def get_function_tables_and_views(function_name, schema = 'public')
     query = <<~EOT
         SELECT DISTINCT
             (regexp_matches(
@@ -34,15 +67,14 @@ class PostgresApi
             ))[1] AS referenced_table
         FROM pg_proc p
         JOIN pg_namespace n ON p.pronamespace = n.oid
-        WHERE n.nspname = 'public'
+        WHERE n.nspname = '#{schema}'
           AND p.proname = '#{function_name}';
     EOT
-  run_query(query).collect{|r| r['referenced_table'].gsub('public.', '')}
+  run_query(query).collect{|r| r['referenced_table'].split('.').last}
   end
 
-
-  def view_source(view_name)
-    run_query("SELECT pg_get_viewdef('public.#{view_name}'::regclass, true);")[0]['pg_get_viewdef']
+  def view_source(view_name, schema='public')
+    run_query("SELECT pg_get_viewdef('#{schema}.#{view_name}'::regclass, true);")[0]['pg_get_viewdef']
   end
 
   def run_query(query, params = [], long_timeout = false)

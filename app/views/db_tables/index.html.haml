@@ -1,0 +1,38 @@
+%section.section
+  .container
+    %h1.title
+      - if @database
+        %span.has-text-grey-light.is-size-5= "Tables for #{@database.display_name}"
+      - else
+        Tables
+
+    %div{ data: { controller: "search" } }
+      .field
+        %label.label Search tables
+        .control
+          %input.input{ type: "search", placeholder: "Search table names", data: { search_target: "input", action: "input->search#search" } }
+
+      = turbo_frame_tag "db_tables", data: { controller: "pagination", search_target: "frame" } do
+        %table.table.db-tables.is-fullwidth.is-striped.is-hoverable
+          %thead
+            %tr
+              %th Name
+              %th Database
+              %th Schema
+              %th Columns
+          %tbody
+            - @db_tables.each do |db_table|
+              %tr
+                %td.is_primary
+                  = link_to db_table.name, db_table_path(db_table), data: { turbo_frame: "_top" }
+                %td
+                  - if db_table.database
+                    = link_to db_table.database.display_name, database_db_tables_path(db_table.database), data: { turbo_frame: "_top" }
+                %td= db_table.db_schema
+                %td= db_table.columns.length
+
+        %div{ data: { action: "click->pagination#navigate" } }
+          != @pagy.series_nav(:bulma, classes: 'pagination') if @pagy.pages > 1
+
+        - if @search.present? && @db_tables.length > 1
+          = link_to "Compare tables", table_compare_path(table_name: @search), class: 'button', data: { turbo_frame: "_top" }

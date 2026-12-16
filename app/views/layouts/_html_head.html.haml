@@ -1,4 +1,10 @@
 %header
   .container
-    %h1.title.is-5
-      %a(href="/") UAW Queries
+    %nav.navbar
+      .navbar-brand
+        .navbar-item
+          %strong UAW DB
+      .navbar-start
+        = nav_link 'Airbyte Stream Timing', "/streams"
+        = nav_link 'Views/Functions', "/sources"
+        = nav_link 'Tables', "/tables"
