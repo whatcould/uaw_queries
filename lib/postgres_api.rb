@@ -7,7 +7,7 @@ class PostgresApi
 
   def schema_names
     names = run_query('SELECT schema_name FROM information_schema.schemata;').collect{|r| r['schema_name']}
-    names.select{|n| ! n.include?('pg_')} - %w(information_schema)
+    names.select{|n| ! n.include?('pg_')} - %w(information_schema temp)
   end
 
   def table_names(schema = 'public')
@@ -55,6 +55,11 @@ class PostgresApi
           length: r['character_maximum_length']
         }
       }
+  end
+
+  def row_count(table_name, schema = 'public')
+    query = "select count(*) as row_count from #{schema}.#{table_name}"
+    run_query(query)[0]['row_count'].to_i
   end
 
   def get_function_tables_and_views(function_name, schema = 'public')

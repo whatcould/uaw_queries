@@ -25,4 +25,13 @@ module ApplicationHelper
     link_to str, path, html_options.merge({class: classes})
   end
 
+  def tables_title
+    title = if @database
+      "Tables for #{@database.display_name}"
+    else
+      'Tables'
+    end
+    @schema.present? ? "#{title} in #{@schema}" : title
+  end
+
 end

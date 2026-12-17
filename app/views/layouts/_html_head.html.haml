@@ -5,6 +5,6 @@
         .navbar-item
           %strong UAW DB
       .navbar-start
-        = nav_link 'Airbyte Stream Timing', "/streams"
-        = nav_link 'Views/Functions', "/sources"
-        = nav_link 'Tables', "/tables"
+        = nav_link 'Airbyte Stream Timing', "/streams", {}, controller_name == 'streams'
+        = nav_link 'Views/Functions', "/sources", {}, controller_name == 'db_sources'
+        = nav_link 'Tables', "/tables", {}, controller_name == 'db_tables'

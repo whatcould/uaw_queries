@@ -10,3 +10,10 @@ header {
 .navbar-item.is-selected {
   color: white;
 }
+
+span.schema {
+  color: #75d085;
+}
+td.number, th.number {
+  text-align: right!important;
+}

@@ -65,6 +65,7 @@ class Database < ApplicationRecord
       table_names[schema].each do |table_name|
         table = db_tables.find_or_initialize_by(name: table_name, db_schema: schema)
         table.columns = pg_api.table_columns(table.name, schema).sort_by { |col| col[:name] }
+        table.row_count = pg_api.row_count(table.name, schema)
         table.save!
       end
     end

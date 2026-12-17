@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_230444) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_150902) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_230444) do
     t.jsonb "columns", default: []
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "row_count", default: 0, null: false
     t.index ["database_id"], name: "index_db_tables_on_database_id"
   end
 
@@ -74,6 +75,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_230444) do
     t.integer "views_referenced_count"
     t.integer "nested_view_depth"
     t.integer "total_nested_views_referenced"
+    t.float "last_runtime"
     t.index ["database_id"], name: "index_streams_on_database_id"
   end
 

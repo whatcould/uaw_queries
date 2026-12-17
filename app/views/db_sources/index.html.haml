@@ -2,9 +2,11 @@
   .container
     %h1.title
       - if @database
-        %span.has-text-grey-light.is-size-5= "Views & Functions for #{@database.display_name}"
+        = "Views & Functions for #{@database.display_name}"
       - else
         Views & Functions
+      - if @schema.present?
+        %span.schema{title: "Schema #{@schema}"} in #{@schema}
 
     %div{ data: { controller: "search" } }
       .field
@@ -18,6 +20,7 @@
             %tr
               %th Name
               %th Database
+              %th Schema
               %th Type
           %tbody
             - @db_sources.each do |db_source|
@@ -26,6 +29,8 @@
                   = link_to db_source.name, db_source_path(db_source), data: { turbo_frame: "_top" }
                 %td
                   = link_to db_source.database.display_name, database_db_sources_path(db_source.database), data: { turbo_frame: "_top" }
+                %td
+                  = link_to db_source.db_schema, "#{request.path}?schema=#{db_source.db_schema}", data: { turbo_frame: "_top" }
                 %td= db_source.base_type
 
         %div{ data: { action: "click->pagination#navigate" } }

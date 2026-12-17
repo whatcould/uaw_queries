@@ -3,6 +3,11 @@ class DbSourcesController < ApplicationController
     scope = DbSource.includes(:database).order(:name)
     scope = scope.where(database_id: params[:database_id]) if params[:database_id].present?
 
+    @schema = params[:schema].to_s.strip
+    if @schema.present?
+      scope = scope.where(db_schema: @schema)
+    end
+
     search = params[:search].to_s.strip
     if search.present?
       term = "%#{DbSource.sanitize_sql_like(search)}%"

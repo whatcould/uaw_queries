@@ -13,25 +13,34 @@
             Total time
             = minutes_seconds@database.streams.sum(:average_runtime)
 
-
-      %table.table.streams.is-fullwidth.is-striped.is-hoverable
+      %table.table.streams.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort" } }
         %thead
           %tr
             %th Database
             %th Stream
-            %th Average runtime
+            %th.runtime{ data: { sort_target: "header", sort_field_value: "average_runtime", action: "click->sort#sort" } }
+              Average runtime
+              %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "average_runtime"
+            %th.runtime{ data: { sort_target: "header", sort_field_value: "last_runtime", action: "click->sort#sort" } }
+              Last runtime
+              %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "last_runtime"
         %tbody
           - @streams.each do |stream|
             %tr
               %td
                 - if stream.database
-                  = link_to stream.database.display_name, database_streams_path(stream.database), data: { turbo_frame: "streams" }
+                  = link_to stream.database.display_name, database_streams_path(stream.database), data: { turbo_frame: "_top" }
               %td.is_primary
                 %span.tag{class: stream.kind}= stream.kind[0].upcase
                 = link_to stream.name, stream_path(stream), data: { turbo_frame: "_top" }
               %td.runtime
-                - if stream.average_runtime
+                - if stream.average_runtime?
                   %span{title: stream.average_runtime.round(2)}= minutes_seconds(stream.average_runtime)
+                - else
+                  %span.has-text-grey —
+              %td.runtime
+                - if stream.last_runtime?
+                  %span{title: stream.last_runtime.round(2)}= minutes_seconds(stream.last_runtime)
                 - else
                   %span.has-text-grey —
 

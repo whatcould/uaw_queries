@@ -2,9 +2,11 @@
   .container
     %h1.title
       - if @database
-        %span.has-text-grey-light.is-size-5= "Tables for #{@database.display_name}"
+        = "Tables for #{@database.display_name}"
       - else
         Tables
+      - if @schema.present?
+        %span.schema{title: "Schema #{@schema}"} in #{@schema}
 
     %div{ data: { controller: "search" } }
       .field
@@ -19,7 +21,8 @@
               %th Name
               %th Database
               %th Schema
-              %th Columns
+              %th.number Columns
+              %th.number Rows
           %tbody
             - @db_tables.each do |db_table|
               %tr
@@ -28,8 +31,10 @@
                 %td
                   - if db_table.database
                     = link_to db_table.database.display_name, database_db_tables_path(db_table.database), data: { turbo_frame: "_top" }
-                %td= db_table.db_schema
-                %td= db_table.columns.length
+                %td
+                  = link_to db_table.db_schema, "#{request.path}?schema=#{db_table.db_schema}", data: { turbo_frame: "_top" }
+                %td.number= db_table.columns.length
+                %td.number= number_with_delimiter(db_table.row_count)
 
         %div{ data: { action: "click->pagination#navigate" } }
           != @pagy.series_nav(:bulma, classes: 'pagination') if @pagy.pages > 1
