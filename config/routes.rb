@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   resources :db_tables, only: [ :index, :show ], path: "tables"
   get '/tables/compare/:table_name' => 'db_tables#compare', as: :table_compare
   resources :streams, only: [ :index, :show ]
-  resources :databases, only: [] do
+  resources :databases, only: [ :index ] do
     resources :streams, only: [ :index ]
     resources :db_sources, only: [ :index ], path: "sources"
     resources :db_tables, only: [ :index ], path: "tables"

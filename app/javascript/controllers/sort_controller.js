@@ -2,9 +2,10 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["header"]
+  static values = { default: String }
 
   connect() {
-    const sort = new URL(window.location.href).searchParams.get("sort") || "average_runtime"
+    const sort = new URL(window.location.href).searchParams.get("sort") || this.defaultValue || "average_runtime"
     this.markActive(sort)
   }
 
@@ -19,7 +20,11 @@ export default class extends Controller {
     this.markActive(field)
 
     const frame = this.element.closest("turbo-frame")
-    if (frame) frame.src = url.toString()
+    if (frame) {
+      frame.src = url.toString()
+    } else {
+      Turbo.visit(url.toString())
+    }
     window.history.replaceState(window.history.state, "", url.toString())
   }
 

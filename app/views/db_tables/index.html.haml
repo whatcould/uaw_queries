@@ -12,7 +12,7 @@
       .field
         %label.label Search tables
         .control
-          %input.input{ type: "search", placeholder: "Search table names", data: { search_target: "input", action: "input->search#search" } }
+          %input.input{ type: "search", placeholder: "Search table names", data: { search_target: "input", search_param: "search", action: "input->search#search" } }
 
       = turbo_frame_tag "db_tables", data: { controller: "pagination", search_target: "frame" } do
         %table.table.db-tables.is-fullwidth.is-striped.is-hoverable

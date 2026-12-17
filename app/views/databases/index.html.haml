@@ -1,0 +1,24 @@
+%section.section
+  .container
+    %h1.title Databases
+
+    %table.table.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort", sort_default_value: "name" } }
+      %thead
+        %tr
+          %th{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
+            Name
+            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
+          %th.runtime{ data: { sort_target: "header", sort_field_value: "total_runtime", action: "click->sort#sort" } }
+            Total Runtime
+            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "total_runtime"
+          %th Streams
+          %th Views & Functions
+          %th Tables
+      %tbody
+        - @databases.each do |database|
+          %tr
+            %td.is_primary= database.display_name
+            %td.runtime= minutes_seconds(database.total_runtime)
+            %td= link_to "Streams", database_streams_path(database)
+            %td= link_to "Views & Functions", database_db_sources_path(database)
+            %td= link_to "Tables", database_db_tables_path(database)

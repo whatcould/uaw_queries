@@ -4,8 +4,13 @@ export default class extends Controller {
   static targets = ["input", "frame"]
 
   connect() {
-    const search = new URL(window.location.href).searchParams.get("search")
-    if (search) this.inputTarget.value = search
+    const params = new URL(window.location.href).searchParams
+    this.inputTargets.forEach((input) => {
+      const param = input.dataset.searchParam
+      if (!param) return
+      const value = params.get(param)
+      if (value) input.value = value
+    })
   }
 
   disconnect() {
@@ -19,15 +24,28 @@ export default class extends Controller {
 
   navigate() {
     const url = new URL(this.frameTarget.src || window.location.href, window.location.origin)
-    const search = this.inputTarget.value.trim()
+    const source = this.inputTargets.find((input) => input === document.activeElement) || this.inputTargets[0]
+    const activeParam = source?.dataset.searchParam
 
-    if (search) {
-      url.searchParams.set("search", search)
-    } else {
-      url.searchParams.delete("search")
-    }
+    this.inputTargets.forEach((input) => {
+      const param = input.dataset.searchParam
+      if (!param) return
+
+      if (activeParam && param !== activeParam) {
+        input.value = ""
+        url.searchParams.delete(param)
+        return
+      }
+
+      const value = input.value.trim()
+      if (value) {
+        url.searchParams.set(param, value)
+      } else {
+        url.searchParams.delete(param)
+      }
+    })
+
     url.searchParams.delete("page")
-
     this.frameTarget.src = url.toString()
     window.history.replaceState(window.history.state, "", url.toString())
   }

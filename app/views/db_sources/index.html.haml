@@ -9,10 +9,17 @@
         %span.schema{title: "Schema #{@schema}"} in #{@schema}
 
     %div{ data: { controller: "search" } }
-      .field
-        %label.label Search references
-        .control
-          %input.input{ type: "search", placeholder: "Search view and table references", data: { search_target: "input", action: "input->search#search" } }
+      .columns
+        .column
+          .field
+            %label.label Search references
+            .control
+              %input.input{ type: "search", placeholder: "Search view and table references", data: { search_target: "input", search_param: "search", action: "input->search#search" } }
+        .column
+          .field
+            %label.label Search name
+            .control
+              %input.input{ type: "search", placeholder: "Search source name", data: { search_target: "input", search_param: "name_search", action: "input->search#search" } }
 
       = turbo_frame_tag "db_sources", data: { controller: "pagination", search_target: "frame" } do
         %table.table.db-sources.is-fullwidth.is-striped.is-hoverable

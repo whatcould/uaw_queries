@@ -1,6 +1,6 @@
 class DbSourcesController < ApplicationController
   def index
-    scope = DbSource.includes(:database).order(:name)
+    scope = DbSource.joins(:database).order('name, databases.name')
     scope = scope.where(database_id: params[:database_id]) if params[:database_id].present?
 
     @schema = params[:schema].to_s.strip
@@ -12,6 +12,11 @@ class DbSourcesController < ApplicationController
     if search.present?
       term = "%#{DbSource.sanitize_sql_like(search)}%"
       scope = scope.where("db_sources.view_references::text ILIKE :search OR db_sources.table_references::text ILIKE :search", search: term)
+    end
+
+    @name_search = params[:name_search].to_s.strip
+    if @name_search.present?
+      scope = scope.where("db_sources.name ILIKE :name_search", name_search: "%#{DbSource.sanitize_sql_like(@name_search)}%")
     end
 
     @database = Database.find(params[:database_id]) if params[:database_id].present?

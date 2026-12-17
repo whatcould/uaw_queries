@@ -10,10 +10,10 @@ class Stream < ApplicationRecord
     begin
       runtime = pg_api.benchmark_query("SELECT * FROM #{name}")
       query_runs.create(runtime: runtime)
+      update(average_runtime: query_runs.average(:runtime), last_runtime: runtime)
     rescue => e
       query_runs.create(exception: e.inspect + "\n" + e.backtrace.join('\n'))
     end
-    update_column(:average_runtime, query_runs.average(:runtime))
   end
 
   def decorate_with_view_counts
