@@ -30,7 +30,7 @@
             %th Total nested views referenced
             %td= @stream.total_nested_views_referenced
     - if @stream.kind_view?
-      .box.is-relative{data: {controller: "clipboard"}}
+      .box.is-relative{data: {controller: "clipboard highlight"}}
         %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
         %pre
-          %code{data: {clipboard_target: "source"}}= @stream.view_sql
+          %code.language-sql{data: {clipboard_target: "source", highlight_target: "code"}}= @stream.view_sql

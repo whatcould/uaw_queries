@@ -13,6 +13,10 @@ class Database < ApplicationRecord
     name ? name.gsub(' Database', '') : database_name
   end
 
+  def connection_string
+    "postgres://#{user}:#{password}@#{host}:#{port}/#{database_name}"
+  end
+
 
   def self.decorate_all
     self.active.each do |db|

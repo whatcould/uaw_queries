@@ -24,8 +24,8 @@
                 %div= t
 
 
-    .box.is-relative{data: {controller: "clipboard"}}
+    .box.is-relative{data: {controller: "clipboard highlight"}}
       %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
       %pre
-        %code{data: {clipboard_target: "source"}}= @db_source.source
+        %code.language-sql{data: {clipboard_target: "source", highlight_target: "code"}}= @db_source.source
 
