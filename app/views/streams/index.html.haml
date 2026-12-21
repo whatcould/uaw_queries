@@ -13,11 +13,13 @@
             Total time
             = minutes_seconds@database.streams.sum(:average_runtime)
 
-      %table.table.streams.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort" } }
+      %table.table.streams.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort", sort_default_value: "average_runtime" } }
         %thead
           %tr
             %th Database
-            %th Stream
+            %th{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
+              Stream
+              %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
             %th.runtime{ data: { sort_target: "header", sort_field_value: "average_runtime", action: "click->sort#sort" } }
               Average runtime
               %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "average_runtime"

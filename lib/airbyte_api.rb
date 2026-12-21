@@ -9,6 +9,22 @@ class AirbyteApi
     api_request('streams', {sourceId: source_id})
   end
 
+  def self.fetch_jobs(connection_id)
+    api_request('jobs', {connectionId: connection_id, jobType: 'sync', createdAtStart: 2.months.ago.iso8601})
+  end
+
+  def self.fetch_connections
+    connections = []
+    offset = 0
+    begin
+      res = AirbyteApi.api_request('connections', {limit: 100, offset: offset})
+      puts res.inspect
+      connections << res['data']
+      offset += 100
+    end while res['next'].present?
+    connections.flatten
+  end
+
   def self.api_request(path, params = {})
     resp = client.get("#{BASE_PATH}/#{path}") do |req|
       req.params = params

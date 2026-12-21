@@ -1,5 +1,6 @@
 class Database < ApplicationRecord
   has_many :streams
+  has_many :active_streams, -> { where(active: true)}, class_name: 'Stream'
   has_many :db_views
   has_many :db_functions
   has_many :db_tables
@@ -20,10 +21,10 @@ class Database < ApplicationRecord
 
   def self.decorate_all
     self.active.each do |db|
-      # db.decorate_with_schema_names
-      # db.decorate_with_table_and_view_names
-      # db.create_and_decorate_tables
-      # db.decorate_streams_with_kind
+      db.decorate_with_schema_names
+      db.decorate_with_table_and_view_names
+      db.create_and_decorate_tables
+      db.decorate_streams_with_kind
       db.decorate_views_with_source
       db.create_and_decorate_functions
     end
@@ -109,7 +110,7 @@ class Database < ApplicationRecord
   end
 
   def run_benchmarks_for_views
-    streams.each do |stream|
+    streams.active.each do |stream|
       Rails.logger.info "Benchmarking stream #{stream.id} for db #{stream.database.name} / #{stream.database_id}"
       stream.benchmark_self(pg_api)
     end

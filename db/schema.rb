@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_150902) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_183605) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,6 +27,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_150902) do
     t.jsonb "table_names", default: [], null: false
     t.jsonb "view_names", default: [], null: false
     t.jsonb "schema_names", default: []
+    t.string "airbyte_connection_id"
+    t.integer "sync_seconds"
+    t.integer "rows_synced"
   end
 
   create_table "db_sources", force: :cascade do |t|
@@ -76,6 +79,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_150902) do
     t.integer "nested_view_depth"
     t.integer "total_nested_views_referenced"
     t.float "last_runtime"
+    t.boolean "active", default: false
     t.index ["database_id"], name: "index_streams_on_database_id"
   end
 

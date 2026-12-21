@@ -21,11 +21,13 @@
           %tr
             %th Name
             %th Type
+            %th Varchar length
         %tbody
           - @db_table.columns.each do |column|
             %tr
               %td= column['name']
               %td= column['type']
+              %td= column['length']
 
     - if DbTable.where(name: @db_table.name).size > 0
       = link_to "Compare tables", table_compare_path(table_name: @db_table.name), class: 'button'

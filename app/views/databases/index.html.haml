@@ -8,8 +8,11 @@
           %th{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
             Name
             %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
+          %th.runtime{ data: { sort_target: "header", sort_field_value: "total_synctime", action: "click->sort#sort" } }
+            Airbyte Sync Time
+            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "total_synctime"
           %th.runtime{ data: { sort_target: "header", sort_field_value: "total_runtime", action: "click->sort#sort" } }
-            Total Runtime
+            Query Runtime
             %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "total_runtime"
           %th Streams
           %th Views & Functions
@@ -18,6 +21,9 @@
         - @databases.each do |database|
           %tr
             %td.is_primary= database.display_name
+            %td.runtime
+              - if database.sync_seconds
+                = minutes_seconds(database.sync_seconds)
             %td.runtime= minutes_seconds(database.total_runtime)
             %td= link_to "Streams", database_streams_path(database)
             %td= link_to "Views & Functions", database_db_sources_path(database)
