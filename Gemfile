@@ -9,7 +9,7 @@ gem 'dartsass-rails'
 gem 'dotenv-rails'
 gem 'faraday'
 gem 'haml-rails'
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
 gem "importmap-rails"
 gem "jbuilder"
 gem "kamal", require: false
