@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_195931) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,9 +24,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_195931) do
     t.string "password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.jsonb "table_names", default: [], null: false
-    t.jsonb "view_names", default: [], null: false
-    t.jsonb "schema_names", default: []
+    t.json "table_names", default: [], null: false
+    t.json "view_names", default: [], null: false
+    t.json "schema_names", default: [], null: false
     t.string "airbyte_connection_id"
     t.integer "sync_seconds"
     t.integer "rows_synced"
@@ -38,8 +38,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_195931) do
     t.string "type"
     t.bigint "database_id", null: false
     t.text "source"
-    t.jsonb "view_references", default: []
-    t.jsonb "table_references", default: []
+    t.json "view_references", default: [], null: false
+    t.json "table_references", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "db_schema", default: "public", null: false
@@ -50,7 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_195931) do
     t.string "name"
     t.bigint "database_id", null: false
     t.string "db_schema"
-    t.jsonb "columns", default: []
+    t.json "columns", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "row_count", default: 0, null: false
