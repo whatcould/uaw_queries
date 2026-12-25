@@ -11,10 +11,8 @@ default: &default
 
 development:
   <<: *default
-  host: localhost
-  adapter: postgresql
   encoding: unicode
-  database: uaw_queries_development
+  database: storage/development.sqlite
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
