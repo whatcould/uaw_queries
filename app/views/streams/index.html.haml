@@ -17,13 +17,13 @@
         %thead
           %tr
             %th Database
-            %th{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
+            %th.sortable{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
               Stream
               %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
-            %th.runtime{ data: { sort_target: "header", sort_field_value: "average_runtime", action: "click->sort#sort" } }
-              Average runtime
+            %th.runtime.sortable{ data: { sort_target: "header", sort_field_value: "average_runtime", action: "click->sort#sort" } }
+              Original runtime
               %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "average_runtime"
-            %th.runtime{ data: { sort_target: "header", sort_field_value: "last_runtime", action: "click->sort#sort" } }
+            %th.runtime.sortable{ data: { sort_target: "header", sort_field_value: "last_runtime", action: "click->sort#sort" } }
               Last runtime
               %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "last_runtime"
         %tbody

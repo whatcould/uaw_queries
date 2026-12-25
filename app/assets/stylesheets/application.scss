@@ -13,6 +13,7 @@ $title-family: 'helvetica, sans-serif';
 );
 
 @use "bulma_sass/base";
+@use "bulma_sass/helpers/typography";
 @use "bulma_sass/layout/container";
 @use "bulma_sass/helpers/position";
 @use "bulma_sass/utilities/mixins";

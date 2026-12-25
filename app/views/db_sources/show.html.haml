@@ -1,14 +1,18 @@
 %section.section
-  .container
+  .container{data: {controller: "version"}}
     %p.mb-4
       - if @db_source.database
         = link_to "← #{@db_source.database.display_name}", database_db_sources_path(@db_source.database)
       - else
         = link_to "← DB Sources", db_sources_path
 
-    %h1.title
-      = @db_source.name
-      %span.tag{class: @db_source.base_type.downcase}= @db_source.base_type
+    .columns
+      .column
+        %h1.title
+          = @db_source.name
+          %span.tag{class: @db_source.base_type.downcase}= @db_source.base_type
+      .column.has-text-right
+        = link_to "All #{@db_source.name} &rarr;".html_safe, db_sources_path(name_search: @db_source.name), class: 'button'
 
     .box
       %table.table
@@ -24,8 +28,13 @@
                 %div= t
 
 
-    .box.is-relative{data: {controller: "clipboard highlight"}}
+    .box.is-relative{data: {controller: "clipboard sql", 'sql-databaseid-value' => @db_source.database_id}}
       %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
       %pre
-        %code.language-sql{data: {clipboard_target: "source", highlight_target: "code"}}= @db_source.source
+        %code.language-sql{data: {clipboard_target: "source", sql_target: "source"}}= @db_source.source
+      - if @prev_version
+        %div
+          %em Updated #{@db_source.updated_at.to_date.to_fs}
+        %div= button_tag 'Show previous', type: 'button', class: 'button', data: {action: "version#show", version_url_param: version_db_source_path(@db_source.id, @prev_version.id)}
 
+    %div{data: {version_target: "container"}}

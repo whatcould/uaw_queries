@@ -1,9 +1,9 @@
 class Database < ApplicationRecord
-  has_many :streams
+  has_many :streams, dependent: :destroy
   has_many :active_streams, -> { where(active: true)}, class_name: 'Stream'
-  has_many :db_views
-  has_many :db_functions
-  has_many :db_tables
+  has_many :db_views, dependent: :destroy
+  has_many :db_functions, dependent: :destroy
+  has_many :db_tables, dependent: :destroy
 
   encrypts :password
 
@@ -18,16 +18,23 @@ class Database < ApplicationRecord
     "postgres://#{user}:#{password}@#{host}:#{port}/#{database_name}"
   end
 
-
   def self.decorate_all
     self.active.each do |db|
-      db.decorate_with_schema_names
-      db.decorate_with_table_and_view_names
-      db.create_and_decorate_tables
-      db.decorate_streams_with_kind
-      db.decorate_views_with_source
-      db.create_and_decorate_functions
+      begin
+        db.decorate_all
+      rescue => e
+        puts e.message.inspect
+      end
     end
+  end
+
+  def decorate_all
+    decorate_with_schema_names
+    decorate_with_table_and_view_names
+    create_and_decorate_tables
+    decorate_streams_with_kind
+    decorate_views_with_source
+    create_and_decorate_functions
   end
 
   def self.all_benchmarks
@@ -59,8 +66,12 @@ class Database < ApplicationRecord
 
   def decorate_streams_with_source
     streams.kind_view.each do |stream|
-      source = pg_api.view_source(stream.name)
-      stream.update(view_sql: source)
+      begin
+        source = pg_api.view_source(stream.name)
+        stream.update(view_sql: source)
+      rescue => e
+        puts e.message
+      end
     end
     pg_api.close_connection
   end

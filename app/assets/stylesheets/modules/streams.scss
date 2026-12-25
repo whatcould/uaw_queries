@@ -20,6 +20,7 @@ table.streams {
   }
   &.table {
     background-color: #691;
+    margin-bottom: 0!important;
   }
 }
 
@@ -31,4 +32,12 @@ table.streams {
   position: absolute;
   right: 1.5rem;
   top: 1.5rem;
+}
+
+code.language-sql {
+  a {
+    &:hover {
+      text-decoration: underline!important;
+    }
+  }
 }

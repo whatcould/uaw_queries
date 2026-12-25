@@ -14,10 +14,21 @@
             %th Field count
             %td= @stream.field_count
           %tr
-            %th Average runtime
+            %th Original runtime
             %td
-              - if @stream.average_runtime
+              - if @stream.runs_fail?
+                %span Queries failing
+              - elsif @stream.average_runtime
                 %span{title: @stream.average_runtime.round(2)}= minutes_seconds(@stream.average_runtime)
+              - else
+                %span.has-text-grey —
+          %tr
+            %th Last runtime
+            %td
+              - if @stream.runs_fail?
+                %span Queries failing
+              - elsif @stream.last_runtime
+                %span{title: @stream.last_runtime.round(2)}= minutes_seconds(@stream.last_runtime)
               - else
                 %span.has-text-grey —
           %tr
@@ -30,7 +41,7 @@
             %th Total nested views referenced
             %td= @stream.total_nested_views_referenced
     - if @stream.kind_view?
-      .box.is-relative{data: {controller: "clipboard highlight"}}
+      .box.is-relative{data: {controller: "clipboard sql", 'sql-databaseid-value' => @stream.database_id}}
         %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
         %pre
-          %code.language-sql{data: {clipboard_target: "source", highlight_target: "code"}}= @stream.view_sql
+          %code.language-sql{data: {clipboard_target: "source", sql_target: "source"}}= @stream.view_sql

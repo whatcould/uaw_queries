@@ -5,7 +5,10 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  resources :db_sources, only: [ :index, :show ], path: "sources"
+  resources :db_sources, only: [ :index, :show ], path: "sources" do
+    get '/version/:version_id' => 'db_sources#version', on: :member, as: :version
+  end
+  get '/source_lookup/:database_id/:source_name' => 'db_sources#lookup'
   resources :db_tables, only: [ :index, :show ], path: "tables"
   get '/tables/compare/:table_name' => 'db_tables#compare', as: :table_compare
   resources :streams, only: [ :index, :show ]

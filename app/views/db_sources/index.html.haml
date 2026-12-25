@@ -22,13 +22,18 @@
               %input.input{ type: "search", placeholder: "Search source name", data: { search_target: "input", search_param: "name_search", action: "input->search#search" } }
 
       = turbo_frame_tag "db_sources", data: { controller: "pagination", search_target: "frame" } do
-        %table.table.db-sources.is-fullwidth.is-striped.is-hoverable
+        %table.table.db-sources.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort", sort_default_value: "name" } }
           %thead
             %tr
-              %th Name
+              %th.sortable{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
+                Name
+                %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
               %th Database
               %th Schema
               %th Type
+              %th.sortable{ data: { sort_target: "header", sort_field_value: "updated_at", action: "click->sort#sort" } }
+                Updated
+                %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "updated_at"
           %tbody
             - @db_sources.each do |db_source|
               %tr.is-clickable{ data: { controller: "row-link", row_link_url_value: db_source_path(db_source), action: "click->row-link#visit" } }
@@ -39,6 +44,7 @@
                 %td
                   = link_to db_source.db_schema, "#{request.path}?schema=#{db_source.db_schema}", data: { turbo_frame: "_top" }
                 %td= db_source.base_type
+                %td= db_source.updated_at.to_date.to_fs(:standard)
 
         %div{ data: { action: "click->pagination#navigate" } }
           != @pagy.series_nav(:bulma, classes: 'pagination') if @pagy.pages > 1

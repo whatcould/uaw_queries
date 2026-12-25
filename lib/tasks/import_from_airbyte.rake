@@ -17,6 +17,18 @@ namespace :airbyte do
     end
   end
 
+  desc 'Import streams'
+  task import_streams: :environment do
+    Database.active.all.each do |db|
+      streams = AirbyteApi.fetch_streams(db.airbyte_source_id)
+      streams.each do |data|
+        stream = db.streams.find_or_initialize_by(name: data['streamName'], namespace: data['streamnamespace'])
+        stream.field_count = data['propertyFields'].count
+        stream.save!
+      end
+    end
+  end
+
   desc 'Sync Connections'
   task sync_connections: :environment do
     connections = AirbyteApi.fetch_connections
@@ -31,26 +43,15 @@ namespace :airbyte do
     end
   end
 
-  desc 'Import streams'
-  task import_streams: :environment do
-    Database.active.all.each do |db|
-      streams = AirbyteApi.fetch_streams(db.airbyte_source_id)
-      streams.each do |data|
-        stream = db.streams.find_or_initialize_by(name: data['streamName'], namespace: data['streamnamespace'])
-        stream.field_count = data['propertyFields'].count
-        stream.save!
-      end
-    end
-  end
-
   desc 'Update sync timings'
   task sync_timings: :environment do
     Database.active.all.each do |db|
       jobs = AirbyteApi.fetch_jobs(db.airbyte_connection_id)['data']
       jobs = jobs.select{|job| job['status'] == 'succeeded'}
+      jobs = jobs.reverse[0..1]
       duration = jobs.collect{|job| ActiveSupport::Duration.parse(job['duration']).to_i }.sum.to_f / jobs.length
       row_average = jobs.collect{|job| job['rowsSynced']}.sum.to_f / jobs.length
-      db.update(sync_seconds: duration, rows_synced: row_average)
+      db.update(recent_sync_seconds: duration, rows_synced: row_average)
       puts "Updated #{db.name} with seconds #{duration}, rows #{row_average}"
     end
   end
@@ -63,11 +64,15 @@ namespace :airbyte do
     sources = JSON.parse(File.read("#{ENV['DBEAVER_DIR']}/data-sources.json"))
     sources['connections'].each do |key, connection|
       db = Database.find_by(host: connection['configuration']['host'])
+      if ! db
+        puts "==== Missing #{connection['configuration']['host']}"
+      end
       next if !db
+      next if db.password?
 
       db.password = password_map[key]['#connection']['password']
       db.save!
-    end
+    end;nil
 
   end
 end

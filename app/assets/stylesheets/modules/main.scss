@@ -17,3 +17,10 @@ span.schema {
 td.number, th.number {
   text-align: right!important;
 }
+
+th.sortable {
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}

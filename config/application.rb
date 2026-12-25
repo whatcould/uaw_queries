@@ -16,6 +16,15 @@ module UawQueries
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
+    config.active_record.yaml_column_permitted_classes = [
+      Symbol,
+      Date,
+      Time,
+      BigDecimal,
+      ActiveSupport::TimeWithZone,
+      ActiveSupport::TimeZone
+    ]
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

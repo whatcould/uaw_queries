@@ -5,13 +5,16 @@
     %table.table.is-fullwidth.is-striped.is-hoverable{ data: { controller: "sort", sort_default_value: "name" } }
       %thead
         %tr
-          %th{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
+          %th.sortable{ data: { sort_target: "header", sort_field_value: "name", action: "click->sort#sort" } }
             Name
             %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "name"
-          %th.runtime{ data: { sort_target: "header", sort_field_value: "total_synctime", action: "click->sort#sort" } }
-            Airbyte Sync Time
-            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "total_synctime"
-          %th.runtime{ data: { sort_target: "header", sort_field_value: "total_runtime", action: "click->sort#sort" } }
+          %th.runtime.sortable{ data: { sort_target: "header", sort_field_value: "initial_sync", action: "click->sort#sort" } }
+            Initial Airbyte Sync
+            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "initial_sync"
+          %th.runtime.sortable{ data: { sort_target: "header", sort_field_value: "latest_syncs", action: "click->sort#sort" } }
+            Last Two Syncs
+            %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "latest_syncs"
+          %th.runtime.sortable{ data: { sort_target: "header", sort_field_value: "total_runtime", action: "click->sort#sort" } }
             Query Runtime
             %span.sort-indicator{ data: { sort_indicator: true } }= "↓" if @sort == "total_runtime"
           %th Streams
@@ -24,6 +27,9 @@
             %td.runtime
               - if database.sync_seconds
                 = minutes_seconds(database.sync_seconds)
+            %td.runtime
+              - if database.recent_sync_seconds
+                = minutes_seconds(database.recent_sync_seconds)
             %td.runtime= minutes_seconds(database.total_runtime)
             %td= link_to "Streams", database_streams_path(database)
             %td= link_to "Views & Functions", database_db_sources_path(database)

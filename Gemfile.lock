@@ -251,6 +251,9 @@ GEM
       json
       uri
       yaml
+    paper_trail (17.0.1)
+      activerecord (>= 7.1)
+      request_store (~> 1.4)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -334,6 +337,8 @@ GEM
     regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
+    request_store (1.7.0)
+      rack (>= 1.4)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -475,6 +480,7 @@ DEPENDENCIES
   jbuilder
   kamal
   pagy
+  paper_trail
   pg
   pg_query
   propshaft

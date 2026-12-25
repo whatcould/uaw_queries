@@ -1,0 +1,6 @@
+.box.mt-5
+  %h2.title.is-5= "Previous version — #{@source.updated_at.to_date.to_fs if @source.updated_at}"
+  .box.is-relative{data: {controller: "clipboard sql", 'sql-databaseid-value' => @source.database_id}}
+    %button.button.is-small.copy_button{type: "button", data: {action: "clipboard#copy", clipboard_target: "button"}} Copy
+    %pre
+      %code.language-sql{data: {clipboard_target: "source", sql_target: "source"}}= @source.source

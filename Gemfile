@@ -14,6 +14,7 @@ gem "importmap-rails"
 gem "jbuilder"
 gem "kamal", require: false
 gem "pagy"
+gem 'paper_trail'
 gem "propshaft"
 gem 'pg_query'
 gem 'pg'
