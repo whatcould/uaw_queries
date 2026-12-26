@@ -17,8 +17,7 @@ class AirbyteApi
     connections = []
     offset = 0
     begin
-      res = AirbyteApi.api_request('connections', {limit: 100, offset: offset})
-      puts res.inspect
+      res = api_request('connections', {limit: 100, offset: offset})
       connections << res['data']
       offset += 100
     end while res['next'].present?
@@ -33,10 +32,9 @@ class AirbyteApi
   end
 
   def self.get_access_token
-  puts "#{ENV['AIRBYTE_URL']}/#{BASE_PATH}/applications/token"
-    resp = Faraday.post("#{ENV['AIRBYTE_URL']}#{BASE_PATH}/applications/token",
-      {"client_id": ENV['AIRBYTE_CLIENT_ID'],
-       "client_secret": ENV['AIRBYTE_CLIENT_SECRET'],
+    resp = Faraday.post("#{Rails.application.credentials.airbyte.url}#{BASE_PATH}/applications/token",
+      {"client_id": Rails.application.credentials.airbyte.client_id,
+       "client_secret": Rails.application.credentials.airbyte.client_secret,
        "grant-type": "client_credentials"
       }.to_json,
       {
@@ -51,7 +49,7 @@ class AirbyteApi
   def self.client
     @access_token ||= get_access_token
     @client ||= begin
-      Faraday.new(ENV['AIRBYTE_URL']) do |c|
+      Faraday.new(Rails.application.credentials.airbyte.url) do |c|
         c.adapter Faraday.default_adapter
         c.response :json, :content_type => /\bjson$/
         c.headers['accept'] = 'application/json'

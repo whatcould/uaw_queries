@@ -21,6 +21,7 @@ class Database < ApplicationRecord
   def self.decorate_all
     self.active.each do |db|
       begin
+        puts "Decorating #{db.name} - #{db.id}"
         db.decorate_all
       rescue => e
         puts e.message.inspect
@@ -104,7 +105,6 @@ class Database < ApplicationRecord
     schema_names.each do |schema|
       function_list = pg_api.db_functions(schema)
       function_list.each do |hsh|
-        puts "Creating db function #{hsh[:name]}"
         db_func = db_functions.find_or_initialize_by(name: hsh[:name], db_schema: schema)
         db_func.source = hsh[:source]
         db_func.decorate_with_references

@@ -20,6 +20,8 @@ gem 'pg_query'
 gem 'pg'
 gem "puma", ">= 5.0"
 # gem 'simple_form'
+gem "sentry-ruby"
+gem "sentry-rails"
 gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
