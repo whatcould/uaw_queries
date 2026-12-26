@@ -10,10 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_195931) do
   create_table "databases", force: :cascade do |t|
     t.string "name"
     t.string "airbyte_source_id"
@@ -26,7 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
     t.datetime "updated_at", null: false
     t.json "table_names", default: [], null: false
     t.json "view_names", default: [], null: false
-    t.json "schema_names", default: [], null: false
+    t.json "schema_names", default: []
     t.string "airbyte_connection_id"
     t.integer "sync_seconds"
     t.integer "rows_synced"
@@ -36,10 +33,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
   create_table "db_sources", force: :cascade do |t|
     t.string "name"
     t.string "type"
-    t.bigint "database_id", null: false
+    t.integer "database_id", null: false
     t.text "source"
-    t.json "view_references", default: [], null: false
-    t.json "table_references", default: [], null: false
+    t.json "view_references", default: []
+    t.json "table_references", default: []
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "db_schema", default: "public", null: false
@@ -48,9 +45,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
 
   create_table "db_tables", force: :cascade do |t|
     t.string "name"
-    t.bigint "database_id", null: false
+    t.integer "database_id", null: false
     t.string "db_schema"
-    t.json "columns", default: [], null: false
+    t.json "columns", default: []
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "row_count", default: 0, null: false
@@ -58,7 +55,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
   end
 
   create_table "query_runs", force: :cascade do |t|
-    t.bigint "stream_id", null: false
+    t.integer "stream_id", null: false
     t.float "runtime"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -71,7 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
     t.string "namespace"
     t.integer "field_count"
     t.text "view_sql"
-    t.bigint "database_id", null: false
+    t.integer "database_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "kind", default: 0, null: false
@@ -90,7 +87,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_211347) do
     t.bigint "item_id", null: false
     t.string "item_type", null: false
     t.string "event", null: false
-    t.text "object"
+    t.text "object", limit: 1073741823
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
 

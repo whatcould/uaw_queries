@@ -7,9 +7,9 @@ class DatabasesController < ApplicationController
     scope = if @sort == "total_runtime"
       scope.order(Arel.sql("total_runtime DESC"), :name)
     elsif @sort == 'initial_sync'
-      scope.order('sync_seconds DESC NULLS LAST, name ASC')
+      scope.order(Arel.sql('sync_seconds DESC NULLS LAST, name ASC'))
     elsif @sort == 'latest_syncs'
-      scope.order('recent_sync_seconds DESC NULLS LAST, name ASC')
+      scope.order(Arel.sql('recent_sync_seconds DESC NULLS LAST, name ASC'))
     else
       scope.order(Arel.sql("databases.name "))
     end

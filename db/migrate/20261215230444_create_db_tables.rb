@@ -4,7 +4,7 @@ class CreateDbTables < ActiveRecord::Migration[8.1]
       t.string :name
       t.references :database, null: false, foreign_key: true
       t.string :db_schema
-      t.jsonb :columns, default: []
+      t.json :columns, default: []
       t.timestamps
     end
   end

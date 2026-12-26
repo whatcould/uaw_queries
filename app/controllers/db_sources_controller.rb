@@ -11,12 +11,13 @@ class DbSourcesController < ApplicationController
     search = params[:search].to_s.strip
     if search.present?
       term = "%#{DbSource.sanitize_sql_like(search)}%"
-      scope = scope.where("db_sources.view_references::text ILIKE :search OR db_sources.table_references::text ILIKE :search", search: term)
+      scope = scope.where("db_sources.view_references LIKE :search OR db_sources.table_references LIKE :search", search: term)
     end
 
     @name_search = params[:name_search].to_s.strip
     if @name_search.present?
-      scope = scope.where("db_sources.name ILIKE :name_search", name_search: "%#{DbSource.sanitize_sql_like(@name_search)}%")
+      term = "%#{DbSource.sanitize_sql_like(@name_search)}%"
+      scope = scope.where("LOWER(db_sources.name) LIKE :name_search", name_search: term)
     end
 
     sort = params[:sort].to_s

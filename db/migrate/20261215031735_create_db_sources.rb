@@ -5,8 +5,8 @@ class CreateDbSources < ActiveRecord::Migration[8.1]
       t.string :type
       t.references :database, null: false, foreign_key: true
       t.text :source
-      t.jsonb :view_references, default: []
-      t.jsonb :table_references, default: []
+      t.json :view_references, default: []
+      t.json :table_references, default: []
 
       t.timestamps
     end

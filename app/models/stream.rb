@@ -28,8 +28,11 @@ class Stream < ApplicationRecord
   end
 
   def runs_fail?
-    percentage_failure = query_runs.pick(Arel.sql("COALESCE(ROUND(COUNT(*) FILTER (WHERE runtime IS NULL) * 100.0 / NULLIF(COUNT(*), 0), 2), 0)"))
-    percentage_failure > 90
+    total = query_runs.count
+    return false if total.zero?
+
+    failed = query_runs.where(runtime: nil).count
+    (failed * 100.0 / total) > 90
   end
 
 end
